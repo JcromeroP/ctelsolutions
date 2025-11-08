@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTEL SOLUTIONS - Formulario</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <h1 class="form-title">CTEL SOLUTIONS</h1>
+            
+            <!-- Barra de progreso -->
+            <div class="progress-bar">
+                <div class="progress-step active" data-step="1">
+                    <span>DATOS</span>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <span>PRIVACIDAD</span>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <span>REQUISITOS</span>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Paso 1: DATOS -->
+            <div class="form-step active" id="step1">
+                <form id="datosForm">
+                    <div class="form-group">
+                        <label for="tipoDocumento">Tipo de documento</label>
+                        <select id="tipoDocumento" name="tipoDocumento" required>
+                            <option value="">Seleccionar</option>
+                            <option value="CC">Cédula de Ciudadanía</option>
+                            <option value="CE">Cédula de Extranjería</option>
+                            <option value="PA">Pasaporte</option>
+                            <option value="TI">Tarjeta de Identidad</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="numeroDocumento"># Documento</label>
+                        <input type="text" id="numeroDocumento" name="numeroDocumento" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nombreCompleto">Nombre completo</label>
+                        <input type="text" id="nombreCompleto" name="nombreCompleto" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="edad">Edad</label>
+                        <input type="number" id="edad" name="edad" min="1" max="120" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="correo">Correo</label>
+                        <input type="email" id="correo" name="correo" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Siguiente</button>
+                </form>
+            </div>
+
+            <!-- Paso 2: PRIVACIDAD -->
+            <div class="form-step" id="step2">
+                <form id="privacidadForm">
+                    <div class="privacy-section">
+                        <h2>AVISO DE PRIVACIDAD Y AUTORIZACIÓN DE DATOS PERSONALES 2025</h2>
+                        <div class="privacy-content">
+                            <p>Que <strong>LA ORGANIZACIÓN MINUTO DE DIOS</strong> representada para la ejecución del presente proyecto por <strong>UNIMINUTO</strong> en virtud del acuerdo entre las partes declara que protege los datos personales suministrados por los propietarios de micronegocios en virtud de lo dispuesto en la Ley 1581 de 2012 e informa a éstos que los datos personales serán utilizados en los términos dados en la autorización por el titular del dato. Dicho tratamiento podrá realizarse directamente por UNIMINUTO o por el tercero que la ORGANIZACIÓN determine.</p>
+                            <p>En este sentido manifiesto que conozco la política de tratamiento de datos de <strong>LA ORGANIZACIÓN CORPORACIÓN EL MINUTO DE DIOS</strong>, la cual puedo consultar en <a href="https://drive.google.com/file/d/1NTN7QNVRwuK5EwNF3wTd98qH3kNplp6U/view?pli=1" target="_blank" class="policy-link">https://drive.google.com/file/d/1NTN7QNVRwuK5EwNF3wTd98qH3kNplp6U/view?pli=1</a></p>
+                        </div>
+                        <div class="acceptance-group">
+                            <label class="acceptance-label">Acepto el tratamiento de datos</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="aceptaSi" name="aceptaPrivacidad" value="SI" required>
+                                    <label for="aceptaSi">SI</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="aceptaNo" name="aceptaPrivacidad" value="NO" required>
+                                    <label for="aceptaNo">NO</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" id="btnAtras1">Atrás</button>
+                        <button type="submit" class="btn-primary">Siguiente</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Paso 3: REQUISITOS -->
+            <div class="form-step" id="step3">
+                <div class="requirements-section">
+                    <h2>Requisitos</h2>
+                    
+                    <div class="data-display">
+                        <div class="data-item">
+                            <strong>Nombre completo:</strong>
+                            <span id="displayNombre"></span>
+                        </div>
+                        <div class="data-item">
+                            <strong>Edad:</strong>
+                            <span id="displayEdad"></span>
+                        </div>
+                        <div class="data-item">
+                            <strong>Correo:</strong>
+                            <span id="displayCorreo"></span>
+                        </div>
+                    </div>
+
+                    <div id="edadValidation" class="validation-message"></div>
+
+                    <div id="meetInfoContainer" style="display: none;">
+    
+                        <div id="meetButtonContainer" class="meet-button-container">
+                            <a id="meetLink" href="#" target="_blank" class="btn-meet">Acceder a Google Meet</a>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" id="btnAtras2">Atrás</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
